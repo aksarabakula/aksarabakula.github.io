@@ -4303,3 +4303,49 @@ else muatJS("js/leaflet.markercluster.js", jalankan, jalankan);
   }
   `;document.head.appendChild(style);
 })();
+
+/* AKSARA_METRIC_LAYOUT_FIX */
+(function () {
+  if (document.getElementById("aksara-metric-layout-fix")) return;
+  var style = document.createElement("style");
+  style.id = "aksara-metric-layout-fix";
+  style.textContent = `
+    #analysisSidebar .uniform-summary .analysis-metrics {
+      gap: 7px !important;
+      align-items: stretch !important;
+    }
+
+    #analysisSidebar .uniform-summary .analysis-metric {
+      min-width: 0;
+      min-height: 108px !important;
+      padding: 9px 6px !important;
+      box-sizing: border-box;
+      container-type: inline-size;
+    }
+
+    #analysisSidebar .uniform-summary .analysis-metric > span {
+      min-height: 44px !important;
+      font-size: 10.5px !important;
+      line-height: 1.3 !important;
+    }
+
+    #analysisSidebar .uniform-summary .analysis-metric > strong {
+      white-space: nowrap !important;
+      overflow-wrap: normal !important;
+      word-break: normal !important;
+      font-size: 12px !important;
+      font-size: clamp(9px, 16cqi, 15px) !important;
+      line-height: 1.25 !important;
+      letter-spacing: -0.025em !important;
+      font-variant-numeric: tabular-nums;
+      margin-top: 5px !important;
+    }
+
+    #analysisSidebar .uniform-summary .analysis-metric > small {
+      min-height: 14px;
+      font-size: 10px !important;
+      margin-top: 3px !important;
+    }
+  `;
+  document.head.appendChild(style);
+})();
