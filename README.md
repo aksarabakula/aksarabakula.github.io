@@ -1,15 +1,17 @@
-# SIGAP Bakula
+# AKSARA Bakula
 
-**Sistem Informasi Geografis Akses Penyalur BBM**  
+**Analisis Keterjangkauan Spasial dan Radius Akses**  
 Kawasan Banjar Bakula, Kalimantan Selatan
 
 > Memetakan akses energi, memahami keterjangkauan.
 
-SIGAP Bakula merupakan WebGIS interaktif untuk memetakan persebaran SPBU dan Pertashop serta menganalisis keterjangkauan spasial fasilitas penyalur BBM. Data diolah menggunakan QGIS dan disajikan melalui peta 2D dan 3D.
+AKSARA Bakula merupakan WebGIS interaktif untuk memetakan persebaran SPBU dan Pertashop serta menganalisis keterjangkauan spasial fasilitas penyalur BBM. Data diolah menggunakan QGIS dan disajikan melalui peta 2D dan 3D.
 
 **[Jelajahi WebGIS](https://sigapbakula.github.io/)**
 
-![Halaman utama SIGAP Bakula](assets/readme/landing.png)
+*Alamat publik masih menggunakan nama sebelumnya selama proses rebranding.*
+
+![Halaman utama AKSARA Bakula](assets/readme/landing.png)
 
 ## Cakupan proyek
 
@@ -23,16 +25,39 @@ Wilayah kajian mencakup Kota Banjarmasin, Kota Banjarbaru, Kabupaten Banjar, Kab
 
 ### Peta interaktif 2D
 
-![Peta interaktif 2D SIGAP Bakula](assets/readme/peta-2d.png)
+![Peta interaktif 2D AKSARA Bakula](assets/readme/peta-2d.png)
 
 - Pencarian fasilitas dan filter jenis, status operasional, serta wilayah.
 - GPS, rekomendasi fasilitas terdekat sesuai filter, dan navigasi Google Maps.
 - Informasi fasilitas dan status operasional berdasarkan jadwal WITA.
-- Lima mode tampilan peta, dashboard analisis, serta alternatif peta dasar citra satelit.
+- Marker dan clustering, legenda dinamis, Informasi Peta, kontrol zoom, reset tampilan, serta alat ukur jarak dan luas.
+- Layer pendukung berupa batas kabupaten/kota, batas kecamatan, dan jaringan jalan utama.
+- Lima mode tampilan peta dan dashboard analisis interaktif dengan diagram donat, peringkat, rincian wilayah, dan opsi label nama.
+- Pilihan peta standar dan citra satelit Esri World Imagery pada mode persebaran; warna batas administratif menyesuaikan peta dasar.
+
+![Citra satelit AKSARA Bakula](assets/readme/citra-satelit.png)
+
+### Mode analisis spasial
+
+| Mode | Fungsi |
+| :--- | :--- |
+| Persebaran fasilitas | Menampilkan lokasi SPBU dan Pertashop. |
+| Wilayah dalam jangkauan | Menampilkan area dalam radius 3 km. |
+| Wilayah luar jangkauan | Menampilkan area di luar radius 3 km. |
+| Persentase kabupaten/kota | Membandingkan persentase luas luar jangkauan antarwilayah. |
+| Persentase kecamatan | Menampilkan rincian persentase pada tingkat kecamatan. |
+
+![Analisis dalam jangkauan](assets/readme/dalam-jangkauan.png)
+
+![Analisis luar jangkauan](assets/readme/luar-jangkauan.png)
+
+![Analisis kabupaten/kota](assets/readme/kabupaten-kota.png)
+
+![Analisis kecamatan](assets/readme/kecamatan.png)
 
 ### Visualisasi 3D
 
-![Visualisasi 3D SIGAP Bakula](assets/readme/peta-3d.png)
+![Visualisasi 3D AKSARA Bakula](assets/readme/peta-3d.png)
 
 Eksplorasi persebaran fasilitas, model ilustratif SPBU dan Pertashop, serta bangunan sekitar melalui kontrol perbesaran, rotasi, dan kemiringan peta. Pilihan fasilitas terintegrasi dengan peta 2D.
 
@@ -59,7 +84,7 @@ Kabupaten Tanah Laut memiliki persentase luar jangkauan tertinggi (90,33%), seda
 | Pengolahan spasial | QGIS, QuickOSM, qgis2web, GeoJSON |
 | Pemetaan 2D | Leaflet |
 | Pemetaan 3D | MapLibre GL JS, OpenFreeMap |
-| Peta dasar | CARTO, OpenStreetMap, Esri World Imagery |
+| Peta dasar | OpenStreetMap, CARTO (opsional), Esri World Imagery |
 | Pengembangan web | HTML, CSS, JavaScript |
 | Lokasi dan navigasi | Geolocation API, Google Maps |
 | Publikasi | GitHub Pages |
@@ -73,7 +98,7 @@ Kabupaten Tanah Laut memiliki persentase luar jangkauan tertinggi (90,33%), seda
 
 ## Batasan analisis
 
-Radius 3 km merupakan parameter analisis berbasis jarak garis lurus, bukan standar resmi pelayanan atau jarak tempuh jalan. Persentase menunjukkan cakupan luas wilayah, bukan jumlah penduduk terlayani. Status operasional mengacu pada jadwal, bukan pemantauan langsung. Model 3D bersifat ilustratif.
+Radius 3 km merupakan parameter analisis berbasis jarak garis lurus, bukan standar resmi pelayanan atau jarak tempuh jalan. Persentase menunjukkan cakupan luas wilayah, bukan jumlah penduduk terlayani. Status operasional mengacu pada jadwal, bukan pemantauan langsung. Model 3D bersifat ilustratif. Citra satelit bukan real-time dan kualitasnya bergantung pada lokasi serta tingkat pembesaran.
 
 ## Tim pengembang
 
@@ -85,5 +110,5 @@ Universitas Lambung Mangkurat · 2026
 
 ---
 
-SIGAP Bakula — Versi 1.1 · Desember 2026  
+AKSARA Bakula — Versi 1.1 · Desember 2026  
 Dikembangkan untuk kepentingan akademik, bukan layanan resmi Pertamina.
