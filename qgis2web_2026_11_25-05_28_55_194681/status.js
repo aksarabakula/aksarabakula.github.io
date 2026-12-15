@@ -919,6 +919,7 @@ function mulai() {
   if (fasilitasDariUrl) pilihFasilitas(fasilitasDariUrl, fasilitasDariUrl.waktuPilihanBersama);
 
   // ---------- 6. CLUSTER DAN TITIK ----------
+  var aksaraClusterUsed = false;
   var grup = layerSPBU;
   if (typeof L.markerClusterGroup === "function") {
     grup = L.markerClusterGroup({
@@ -943,6 +944,14 @@ function mulai() {
     });
     layerSPBU.clearLayers();
     grup.addLayers(semuaMarker);
+    grup.on("clusterclick", function () { aksaraClusterUsed = true; });
+    function aksaraDetectCluster(e) {
+      if (e.target.closest && e.target.closest(".cluster-wrap, .cluster-count")) {
+        aksaraClusterUsed = true;
+      }
+    }
+    map.getContainer().addEventListener("pointerdown", aksaraDetectCluster, true);
+    map.getContainer().addEventListener("click", aksaraDetectCluster, true);
     layerSPBU.addLayer(grup);
   }
 
@@ -2058,6 +2067,63 @@ function mulai() {
     if(record) layer.on('click',function(){pilihAnalisis(record,true);});
   }});
   analysisCounties.forEach(function(r){coverageBase.addData(r.layer.feature);coverageHit.addData(r.layer.feature);});
+
+  // AKSARA_POLYGON_CLICK_FALLBACK
+  function aksaraInsideRing(point, ring) {
+    var inside = false;
+    for (var i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      var a = ring[i], b = ring[j];
+      if ((a[1] > point.lat) !== (b[1] > point.lat) &&
+          point.lng < (b[0] - a[0]) *
+          (point.lat - a[1]) / (b[1] - a[1]) + a[0]) {
+        inside = !inside;
+      }
+    }
+    return inside;
+  }
+
+  function aksaraInsidePolygon(point, rings) {
+    return rings.length > 0 &&
+      aksaraInsideRing(point, rings[0]) &&
+      !rings.slice(1).some(function(ring) {
+        return aksaraInsideRing(point, ring);
+      });
+  }
+
+  function aksaraContainsPoint(point, geometry) {
+    if (!geometry) return false;
+    if (geometry.type === "Polygon") {
+      return aksaraInsidePolygon(point, geometry.coordinates);
+    }
+    if (geometry.type === "MultiPolygon") {
+      return geometry.coordinates.some(function(polygon) {
+        return aksaraInsidePolygon(point, polygon);
+      });
+    }
+    return false;
+  }
+
+  map.on("click", function(e) {
+    if (["jangkauan3km", "luar3km", "kabupaten", "kecamatan"]
+        .indexOf(activeMode) === -1) return;
+
+    var target = e.originalEvent && e.originalEvent.target;
+    if (!target || !target.closest) return;
+
+    if (target.closest(".leaflet-interactive, .leaflet-marker-icon, .leaflet-control, .leaflet-popup")) return;
+    if (map.getContainer().classList.contains("leaflet-crosshair")) return;
+
+    var records = activeMode === "kecamatan"
+      ? analysisDistricts : analysisCounties;
+
+    var record = records.find(function(r) {
+      return r.layer.getBounds().contains(e.latlng) &&
+        aksaraContainsPoint(e.latlng, r.layer.feature.geometry);
+    });
+
+    if (record) pilihAnalisis(record, true);
+  });
+
   function applyModeLayers() {
     var coverage=activeMode==='jangkauan3km'||activeMode==='luar3km';
     setLayerVisibility(adminFill,activeMode==='administrasi');
@@ -2403,7 +2469,7 @@ if (supportVisible.Batas_Kecamatan) {
     var aksaraChanged = activeMode !== mode;
     // A fresh document eliminates old GPS popups, timers, and hit-test state.
     // Only do this after a GPS session, not on ordinary mode changes.
-    if (aksaraChanged && aksaraGpsUsed && mode !== "persebaran") {
+    if (aksaraChanged && (aksaraGpsUsed || aksaraClusterUsed) && mode !== "persebaran") {
       ++aksaraGpsEpoch; ++aksaraModeEpoch; ++aksaraPopupEpoch;
       mauCari=false;
       map.stop(); map.closePopup();
