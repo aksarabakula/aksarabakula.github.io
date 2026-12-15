@@ -2440,6 +2440,7 @@ if (supportVisible.Batas_Kecamatan) {
     modeSupportKeys.forEach(function (key) {
       supportVisible[key] = modeDefinitions[mode].support[key];
     });
+    if (mode === "administrasi") supportVisible.Batas_Kecamatan = false;
     if (modePanelBody) {
       Array.prototype.forEach.call(modePanelBody.querySelectorAll('input[name="modePeta"]'), function (input) {
         input.checked = input.value === mode;
